@@ -59,7 +59,7 @@ install-tools:
 	curl -fsSL -o "./.tools/phpunit-8.phar" "https://phar.phpunit.de/phpunit-$(PHPUNIT_8_VERSION).phar"
 	curl -fsSL -o "./.tools/phpunit-9.phar" "https://phar.phpunit.de/phpunit-$(PHPUNIT_9_VERSION).phar"
 	curl -fsSL -o "./.tools/phpstan.phar" "https://github.com/phpstan/phpstan/releases/download/$(PHPSTAN_VERSION)/phpstan.phar"
-	curl -fsSL -o "./.tools/composer.phar" "https://getcomposer.org/download/$(COMPOSER_VERSION)/composer.phar"
+	curl --compressed -fsSL -o "./.tools/composer.phar" "https://getcomposer.org/download/$(COMPOSER_VERSION)/composer.phar"
 	curl -fsSL -o "./.tools/phplint.sh" "https://gist.githubusercontent.com/hollodotme/9c1b805e9a2f946433512563edc4b702/raw/60532cb51f1b7a1550216088943bacbd3d4c9351/phplint.sh"
 	chmod +x ./.tools/*.phar "./.tools/phplint.sh"
 .PHONY: install-tools
