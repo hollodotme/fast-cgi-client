@@ -17,6 +17,7 @@ This file covers the 4.x releases. For previous major versions see:
 * The PHP images of the development environment are updated to the current patch versions of PHP 8.2 - 8.5. - [#122]
 * The FastCGI servers of the compatibility tests run on .NET 11 and Java 27, the documentation website is built
   with Node.js 26. - [#122]
+* The API reference of the documentation website is built with Doctum on PHP 8.6. - [#122]
 * The documentation states that query parameters and URL encoded form data must be scalar values or arrays of them.
   Objects as values are deprecated as of PHP 8.6. - [#122]
 
