@@ -15,6 +15,8 @@ This file covers the 4.x releases. For previous major versions see:
 ### Improved
 
 * The PHP images of the development environment are updated to the current patch versions of PHP 8.2 - 8.5. - [#122]
+* The documentation states that query parameters and URL encoded form data must be scalar values or arrays of them.
+  Objects as values are deprecated as of PHP 8.6. - [#122]
 
 ### Fixed
 

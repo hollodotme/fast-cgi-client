@@ -157,6 +157,9 @@ Please note:
 * If the request URI already contains a query string, the query parameters are appended to it.
 * Query parameters take precedence over a `QUERY_STRING` that was set as a custom variable.
 * If you don't set query parameters, no `QUERY_STRING` is added and the request URI is sent as it is.
+* Query parameters must be scalar values or arrays of them. Objects as values are deprecated as of PHP 8.6, see
+  [http_build_query()](https://www.php.net/manual/en/function.http-build-query.php). Convert them to strings or
+  arrays before you pass them.
 
 ### Request contents
 
@@ -246,6 +249,10 @@ Array
 
 )
 ```
+
+**PLEASE NOTE:** The form data must be scalar values or arrays of them. Objects as values are deprecated as of
+PHP 8.6, see [http_build_query()](https://www.php.net/manual/en/function.http-build-query.php). Convert them to
+strings or arrays before you pass them.
 
 #### Request content example: multipart form data (multipart/form-data)
 
