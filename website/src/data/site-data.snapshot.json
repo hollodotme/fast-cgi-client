@@ -384,7 +384,7 @@
   ],
   "compatibility": [
     {
-      "name": "PHP-FPM 8.0 – 8.5",
+      "name": "PHP-FPM 8.0 – 8.6",
       "workflow": "ci.yml",
       "url": "https://github.com/hollodotme/fast-cgi-client/actions/workflows/ci.yml",
       "passing": true,

@@ -20,7 +20,7 @@ const DAYS = 90;
 
 /** The servers the compatibility of the client is checked against, with their workflow */
 const SERVERS = [
-  {name: 'PHP-FPM 8.0 – 8.5', workflow: 'ci.yml'},
+  {name: 'PHP-FPM 8.0 – 8.6', workflow: 'ci.yml'},
   {name: 'Go', workflow: 'compatibility-go.yml'},
   {name: 'Rust', workflow: 'compatibility-rust.yml'},
   {name: 'Rust (tokio)', workflow: 'compatibility-rust-tokio.yml'},
