@@ -77,7 +77,7 @@ services:
       - ./:/repo
 
   docs:
-    image: node:24-alpine
+    image: node:26-alpine
     profiles: [ docs ]
     working_dir: /repo/website
     restart: "no"
