@@ -29,6 +29,9 @@ class Response implements ProvidesResponseData
 
 	private const DEFAULT_STATUS_CODE   = 200;
 
+	# The characters trim() removes by default up to PHP 8.5, since PHP 8.6 it removes form feeds as well
+	private const TRIM_CHARACTERS       = " \n\r\t\v\0";
+
 	/** @var array<string, array<int, string>> */
 	private array $normalizedHeaders = [];
 
@@ -92,7 +95,10 @@ class Response implements ProvidesResponseData
 			if ( [] !== $headers && ('' !== $line && ($line[0] === ' ' || $line[0] === "\t")) )
 			{
 				$lastIndex                = count( $headers ) - 1;
-				$headers[ $lastIndex ][1] = trim( $headers[ $lastIndex ][1] . ' ' . trim( $line ) );
+				$headers[ $lastIndex ][1] = trim(
+					$headers[ $lastIndex ][1] . ' ' . trim( $line, self::TRIM_CHARACTERS ),
+					self::TRIM_CHARACTERS
+				);
 				continue;
 			}
 
@@ -101,7 +107,7 @@ class Response implements ProvidesResponseData
 				return null;
 			}
 
-			$headers[] = [trim( $matches[1] ), trim( $matches[2] )];
+			$headers[] = [trim( $matches[1], self::TRIM_CHARACTERS ), trim( $matches[2], self::TRIM_CHARACTERS )];
 		}
 
 		return $headers;

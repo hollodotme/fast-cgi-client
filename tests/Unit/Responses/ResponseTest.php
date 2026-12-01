@@ -235,6 +235,17 @@ final class ResponseTest extends TestCase
 				'expectedHeaders' => ['X-Empty' => ['']],
 				'expectedBody'    => 'Line 1',
 			],
+			# trim() removes form feeds by default since PHP 8.6, the headers are the same on all PHP versions
+			'form feeds in header name and value'   => [
+				'output'          => "X-Name\f: value\r\nX-Value: \fvalue\f\r\n\r\nLine 1",
+				'expectedHeaders' => ["X-Name\f" => ['value'], 'X-Value' => ["\fvalue\f"]],
+				'expectedBody'    => 'Line 1',
+			],
+			'form feeds in folded header value'     => [
+				'output'          => "X-Long: first part\r\n \fsecond part\f\r\n\r\nLine 1",
+				'expectedHeaders' => ['X-Long' => ["first part \fsecond part\f"]],
+				'expectedBody'    => 'Line 1',
+			],
 		];
 	}
 

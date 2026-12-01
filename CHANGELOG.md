@@ -20,6 +20,8 @@ This file covers the 4.x releases. For previous major versions see:
 
 * `MultipartFormData` throws an `InvalidArgumentException` for a file path containing NUL bytes on PHP 8.6 too.
   As of PHP 8.6 `file_exists()` throws a `ValueError` for such a path. - [#122]
+* Names and values of response headers keep leading and trailing form feeds on PHP 8.6, like on previous PHP versions.
+  As of PHP 8.6 `trim()` removes form feeds by default. - [#122]
 
 ## [4.0.0] - 2026-10-05
 
