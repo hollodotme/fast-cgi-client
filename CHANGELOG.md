@@ -16,6 +16,11 @@ This file covers the 4.x releases. For previous major versions see:
 
 * The PHP images of the development environment are updated to the current patch versions of PHP 8.2 - 8.5. - [#122]
 
+### Fixed
+
+* `MultipartFormData` throws an `InvalidArgumentException` for a file path containing NUL bytes on PHP 8.6 too.
+  As of PHP 8.6 `file_exists()` throws a `ValueError` for such a path. - [#122]
+
 ## [4.0.0] - 2026-10-05
 
 ### Backwards incompatible changes (BC breaks)
