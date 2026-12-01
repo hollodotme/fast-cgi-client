@@ -42,8 +42,8 @@ make examples
 make tests
 ```
 
-This runs the coding standard check, the static analysis and all test suites on PHP 8.0 - 8.5. To run the test suites on a single PHP version use
-one of `make test-php-8.0` ... `make test-php-8.5`.
+This runs the coding standard check, the static analysis and all test suites on PHP 8.0 - 8.6. To run the test suites on a single PHP version use
+one of `make test-php-8.0` ... `make test-php-8.6`.
 
 ### Run static analysis
 
@@ -51,8 +51,8 @@ one of `make test-php-8.0` ... `make test-php-8.5`.
 make phpstan
 ```
 
-This runs PHPStan on and for each PHP version from 8.0 to 8.5. To analyse the code for a single PHP version use one of
-`make phpstan-php-8.0` ... `make phpstan-php-8.5`. The PHP version PHPStan analyses for is set in the configuration
+This runs PHPStan on and for each PHP version from 8.0 to 8.6. To analyse the code for a single PHP version use one of
+`make phpstan-php-8.0` ... `make phpstan-php-8.6`. The PHP version PHPStan analyses for is set in the configuration
 files in [.phpstan](https://github.com/hollodotme/fast-cgi-client/tree/4.x-dev/.phpstan), which include the base configuration [phpstan.neon](https://github.com/hollodotme/fast-cgi-client/blob/4.x-dev/phpstan.neon).
 
 ### Run compatibility tests
