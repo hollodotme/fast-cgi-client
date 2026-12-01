@@ -71,7 +71,7 @@ composer-update: install-composer
 PHPSTAN_COMMAND = php /repo/vendor/bin/phpstan analyse --memory-limit=1G
 
 ## Run PHPStan checks for all PHP versions
-phpstan: phpstan-php-8.0 phpstan-php-8.1 phpstan-php-8.2 phpstan-php-8.3 phpstan-php-8.4 phpstan-php-8.5
+phpstan: phpstan-php-8.0 phpstan-php-8.1 phpstan-php-8.2 phpstan-php-8.3 phpstan-php-8.4 phpstan-php-8.5 phpstan-php-8.6
 .PHONY: phpstan
 
 ## Run PHPStan checks on and for PHP 8.0
@@ -110,6 +110,12 @@ phpstan-php-8.5:
 	$(DOCKER_COMPOSE_ISOLATED_RUN_COMMAND) php85 $(PHPSTAN_COMMAND) -c /repo/.phpstan/php-8.5.neon
 .PHONY: phpstan-php-8.5
 
+## Run PHPStan checks on and for PHP 8.6
+phpstan-php-8.6:
+	printf "\n\033[33mRun PHPStan on PHP 8.6\033[0m\n"
+	$(DOCKER_COMPOSE_ISOLATED_RUN_COMMAND) php86 $(PHPSTAN_COMMAND) -c /repo/.phpstan/php-8.6.neon
+.PHONY: phpstan-php-8.6
+
 ## Check the coding standard with PHP_CodeSniffer
 phpcs:
 	$(DOCKER_COMPOSE_ISOLATED_RUN_COMMAND) $(IMAGE) \
@@ -123,7 +129,7 @@ phpcbf:
 .PHONY: phpcbf
 
 ## Run all tests on all PHP versions
-tests: composer-validate phpcs phpstan test-php-8.0 test-php-8.1 test-php-8.2 test-php-8.3 test-php-8.4 test-php-8.5 dcdown
+tests: composer-validate phpcs phpstan test-php-8.0 test-php-8.1 test-php-8.2 test-php-8.3 test-php-8.4 test-php-8.5 test-php-8.6 dcdown
 .PHONY: tests
 
 INTEGRATION_WORKER_DIR = ./tests/Integration/Workers
@@ -207,6 +213,18 @@ test-php-8.5: dcdown make-integration-workers-accessible
 	$(DOCKER_COMPOSE_EXEC_COMMAND) php85 php $(PHP_OPTIONS) vendor/bin/phpunit -c phpunit.xml --testsuite=Signals-Integration $(PHPUNIT_OPTIONS)
 	$(DOCKER_COMPOSE_EXEC_COMMAND) php85 php $(PHP_OPTIONS) vendor/bin/phpunit -c phpunit.xml --testsuite=Unit $(PHPUNIT_OPTIONS)
 .PHONY: test-php-8.5
+
+## Run test on PHP 8.6 with PHPUnit 9
+test-php-8.6: dcdown make-integration-workers-accessible
+	printf "\n\033[33mRun PHPUnit 9 on PHP 8.6\033[0m\n"
+	$(DOCKER_COMPOSE_BASE_COMMAND) up -d --force-recreate php86
+	$(DOCKER_COMPOSE_EXEC_COMMAND) php86 php $(PHP_OPTIONS) vendor/bin/phpunit -c phpunit.xml --testsuite=Async-Integration $(PHPUNIT_OPTIONS)
+	$(DOCKER_COMPOSE_EXEC_COMMAND) php86 php $(PHP_OPTIONS) vendor/bin/phpunit -c phpunit.xml --testsuite=FileUpload-Integration $(PHPUNIT_OPTIONS)
+	$(DOCKER_COMPOSE_EXEC_COMMAND) php86 php $(PHP_OPTIONS) vendor/bin/phpunit -c phpunit.xml --testsuite=NetworkSocket-Integration $(PHPUNIT_OPTIONS)
+	$(DOCKER_COMPOSE_EXEC_COMMAND) php86 php $(PHP_OPTIONS) vendor/bin/phpunit -c phpunit.xml --testsuite=UnixDomainSocket-Integration $(PHPUNIT_OPTIONS)
+	$(DOCKER_COMPOSE_EXEC_COMMAND) php86 php $(PHP_OPTIONS) vendor/bin/phpunit -c phpunit.xml --testsuite=Signals-Integration $(PHPUNIT_OPTIONS)
+	$(DOCKER_COMPOSE_EXEC_COMMAND) php86 php $(PHP_OPTIONS) vendor/bin/phpunit -c phpunit.xml --testsuite=Unit $(PHPUNIT_OPTIONS)
+.PHONY: test-php-8.6
 
 ## Run examples
 examples: dcdown
