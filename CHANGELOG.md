@@ -6,6 +6,28 @@ to [Semantic Versioning](http://semver.org/) and [Keep a CHANGELOG](http://keepa
 This file covers the 4.x releases. For previous major versions see:
 [3.x](./docs/changelog/3.x.md), [2.x](./docs/changelog/2.x.md), [1.x](./docs/changelog/1.x.md)
 
+## [4.0.1] - 2026-12-01
+
+### Added
+
+* Compatibility with PHP 8.6. All test suites and PHPStan run on PHP 8.0 - 8.6. - [#122]
+
+### Improved
+
+* The PHP images of the development environment are updated to the current patch versions of PHP 8.2 - 8.5. - [#122]
+* The FastCGI servers of the compatibility tests run on .NET 11 and Java 27, the documentation website is built
+  with Node.js 26. - [#122]
+* The API reference of the documentation website is built with Doctum on PHP 8.6. - [#122]
+* The documentation states that query parameters and URL encoded form data must be scalar values or arrays of them.
+  Objects as values are deprecated as of PHP 8.6. - [#122]
+
+### Fixed
+
+* `MultipartFormData` throws an `InvalidArgumentException` for a file path containing NUL bytes on PHP 8.6 too.
+  As of PHP 8.6 `file_exists()` throws a `ValueError` for such a path. - [#122]
+* Names and values of response headers keep leading and trailing form feeds on PHP 8.6, like on previous PHP versions.
+  As of PHP 8.6 `trim()` removes form feeds by default. - [#122]
+
 ## [4.0.0] - 2026-10-05
 
 ### Backwards incompatible changes (BC breaks)
@@ -152,6 +174,8 @@ Most of these fixes were also released for 3.x in version 3.1.8.
 
 * License information from all PHP files. The [LICENSE](./LICENSE) file applies to the whole project. - [#57]
 
+[4.0.1]: https://github.com/hollodotme/fast-cgi-client/compare/v4.0.0...v4.0.1
+
 [4.0.0]: https://github.com/hollodotme/fast-cgi-client/compare/v3.1.8...v4.0.0
 
 [#18]: https://github.com/hollodotme/fast-cgi-client/issues/18
@@ -185,3 +209,5 @@ Most of these fixes were also released for 3.x in version 3.1.8.
 [#97]: https://github.com/hollodotme/fast-cgi-client/pull/97
 
 [#98]: https://github.com/hollodotme/fast-cgi-client/pull/98
+
+[#122]: https://github.com/hollodotme/fast-cgi-client/issues/122

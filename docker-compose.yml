@@ -65,8 +65,19 @@ services:
     volumes:
       - ./:/repo
 
+  php86:
+    build:
+      dockerfile: 8.6/Dockerfile
+      context: .docker/php
+    container_name: fcc_php86
+    restart: "no"
+    networks:
+      - fcc_network
+    volumes:
+      - ./:/repo
+
   docs:
-    image: node:24-alpine
+    image: node:26-alpine
     profiles: [ docs ]
     working_dir: /repo/website
     restart: "no"

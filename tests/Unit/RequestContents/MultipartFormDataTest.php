@@ -105,6 +105,23 @@ final class MultipartFormDataTest extends TestCase
 		$multipartFormData->addFile( 'testFile', '/unknown/file.txt' );
 	}
 
+	public function testConstructorThrowsExceptionIfFilePathContainsNulByte() : void
+	{
+		$this->expectException( \InvalidArgumentException::class );
+		$this->expectExceptionMessage( "File does not exist: /unknown/file\0.txt" );
+
+		new MultipartFormData( [], ['testFile' => "/unknown/file\0.txt"] );
+	}
+
+	public function testAddFileThrowsExceptionIfFilePathContainsNulByte() : void
+	{
+		$this->expectException( \InvalidArgumentException::class );
+		$this->expectExceptionMessage( "File does not exist: /unknown/file\0.txt" );
+
+		$multipartFormData = new MultipartFormData( [], [] );
+		$multipartFormData->addFile( 'testFile', "/unknown/file\0.txt" );
+	}
+
 	/**
 	 * @throws ExpectationFailedException
 	 * @throws InvalidArgumentException

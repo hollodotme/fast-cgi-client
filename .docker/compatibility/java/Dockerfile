@@ -1,5 +1,5 @@
 # FastCGI server: the server module of jFastCGI, https://github.com/jFastCGI/jfastcgi
-FROM eclipse-temurin:25-jdk AS build
+FROM eclipse-temurin:27-jdk AS build
 
 RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
 
@@ -10,7 +10,7 @@ WORKDIR /app
 COPY FastCgiServer.java ./
 RUN javac -d /out $(find /jfastcgi/server/src/main/java -name '*.java') FastCgiServer.java
 
-FROM eclipse-temurin:25-jre
+FROM eclipse-temurin:27-jre
 
 COPY --from=build /out /app
 

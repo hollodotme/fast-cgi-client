@@ -10,6 +10,7 @@ use function file_get_contents;
 use function implode;
 use function mime_content_type;
 use function sprintf;
+use function str_contains;
 
 final class MultipartFormData implements ComposesRequestContent
 {
@@ -41,7 +42,8 @@ final class MultipartFormData implements ComposesRequestContent
 	 */
 	public function addFile( string $name, string $filePath ) : void
 	{
-		if ( !file_exists( $filePath ) )
+		# Since PHP 8.6 file_exists() throws a ValueError for paths containing NUL bytes, before it returned false
+		if ( str_contains( $filePath, "\0" ) || !file_exists( $filePath ) )
 		{
 			throw new InvalidArgumentException( 'File does not exist: ' . $filePath );
 		}

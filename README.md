@@ -1,4 +1,4 @@
-[![FastCGI Client CI PHP 8.0 - 8.5](https://github.com/hollodotme/fast-cgi-client/actions/workflows/ci.yml/badge.svg)](https://github.com/hollodotme/fast-cgi-client/actions/workflows/ci.yml)
+[![FastCGI Client CI PHP 8.0 - 8.6](https://github.com/hollodotme/fast-cgi-client/actions/workflows/ci.yml/badge.svg)](https://github.com/hollodotme/fast-cgi-client/actions/workflows/ci.yml)
 [![Latest Stable Version](https://poser.pugx.org/hollodotme/fast-cgi-client/v/stable)](https://packagist.org/packages/hollodotme/fast-cgi-client)
 [![Total Downloads](https://poser.pugx.org/hollodotme/fast-cgi-client/downloads)](https://packagist.org/packages/hollodotme/fast-cgi-client)
 [![Compatible with Go FastCGI server](https://github.com/hollodotme/fast-cgi-client/actions/workflows/compatibility-go.yml/badge.svg)](https://github.com/hollodotme/fast-cgi-client/actions/workflows/compatibility-go.yml)
