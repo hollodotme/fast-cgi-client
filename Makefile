@@ -49,7 +49,7 @@ dcdown:
 ## Install composer to .tools
 install-composer:
 	$(DOCKER_COMPOSE_ISOLATED_RUN_COMMAND) $(IMAGE) \
-	curl -L -o "./.tools/composer.phar" "https://getcomposer.org/download/latest-stable/composer.phar"
+	curl --compressed -L -o "./.tools/composer.phar" "https://getcomposer.org/download/latest-stable/composer.phar"
 .PHONY: install-composer
 
 # Composer cannot detect the version of the package itself, because there is no git in the containers
